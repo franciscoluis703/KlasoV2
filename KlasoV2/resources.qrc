@@ -1,0 +1,30 @@
+<RCC>
+    <!-- iconos del menu: PNG de 256x256 px -->
+    <qresource prefix="/">
+        <file>icons/chevron-down.png</file>
+        <file>icons/chevron-down-light.png</file>
+        <file>icons/logo/logo.png</file>
+        <file>icons/logo/logo-512.png</file>
+        <file>icons/menu/dashboard-light.png</file>
+        <file>icons/menu/dashboard-dark.png</file>
+        <file>icons/menu/institution-light.png</file>
+        <file>icons/menu/institution-dark.png</file>
+        <file>icons/menu/students-group-light.png</file>
+        <file>icons/menu/students-four-light.png</file>
+        <file>icons/menu/students-group-dark.png</file>
+        <file>icons/menu/students-four-dark.png</file>
+        <file>icons/menu/teachers-board-light.png</file>
+        <file>icons/menu/teachers-board-dark.png</file>
+        <file>icons/menu/coordinator-light.png</file>
+        <file>icons/menu/coordinator-dark.png</file>
+        <file>icons/menu/parents-light.png</file>
+        <file>icons/menu/parents-dark.png</file>
+        <file>icons/menu/settings-light.png</file>
+        <file>icons/menu/settings-dark.png</file>
+        <file>icons/menu/signout-light.png</file>
+        <file>icons/menu/signout-dark.png</file>
+        <file>icons/menu/menu-2.png</file>
+        <file>icons/menu/profile.png</file>
+        <file>icons/menu/search.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,17 @@
+Iconos del menú principal (carpeta icons/menu)
+Todos son de uso libre (licencias permisivas). Hay que conservar los textos de licencia de esta carpeta.
+Se convirtieron de SVG a PNG de 256x256 px (Qt solo los reduce, nunca los agranda; así sirven para cualquier iconSize hasta ~128):
+  -light = blanco (#FFFFFF)      para las barras laterales oscuras
+  -dark  = azul oscuro (#202938) para el área principal blanca
+
+  dashboard    Lucide  layout-dashboard           DASHBOARD    (ISC)     LICENSE-Lucide-iconos.txt
+  institution  Lucide  landmark                   INSTITUTION  (ISC)
+  coordinator  Lucide  clipboard-list             COORDINATOR  (ISC)
+  settings     Lucide  settings                   SETTINGS     (ISC)
+  signout      Lucide  log-out                    SINGOUT      (ISC; viene de Feather, MIT)
+  students-four  Phosphor users-four (bold)        STUDENTS     (MIT)
+  teachers-board Phosphor chalkboard-teacher (bold) TEACHERS     (MIT)     LICENSE-Phosphor-iconos.txt
+  parents      Remix   parent-line (v4.6.0)       PARENTS      (Apache-2.0) LICENSE-Remix-iconos.txt
+               (adulto con un niño; el SVG se pasó a PNG y se coloreó, nada más)
+
+Webs: https://lucide.dev  -  https://tabler.io/icons  -  https://phosphoricons.com  -  https://remixicon.com

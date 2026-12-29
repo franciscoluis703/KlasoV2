@@ -1,0 +1,5 @@
+Logo de Klaso (aportado por el autor del proyecto).
+  logo.svg      = logo vectorial (fondo cuadrado #202938, el mismo azul de la barra lateral)
+  logo.png      = copia de 160x160 px para usar dentro de la aplicación
+  logo-512.png  = copia de 512x512 px para el icono de la ventana / Dock
+Si se cambia el logo, se regeneran los dos PNG a partir de logo.svg.

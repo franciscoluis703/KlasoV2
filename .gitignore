@@ -1,0 +1,20 @@
+# Qt Creator user settings and generated build files
+**/.qtcreator/*.pro.user
+**/build/
+Makefile
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+*.o
+*.app/
+
+# Local operating-system metadata and databases
+.DS_Store
+**/.DS_Store
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor and temporary files
+*.swp
+*.tmp

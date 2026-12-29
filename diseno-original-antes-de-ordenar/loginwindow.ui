@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginWindow</class>
+ <widget class="QMainWindow" name="LoginWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Iniciar sesión</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>260</x>
+      <y>10</y>
+      <width>201</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+font-family: &quot;Inter&quot;;
+font-size: 36pt;
+font-weight: bold;
+}</string>
+    </property>
+    <property name="text">
+     <string>Klaso</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_2">
+    <property name="geometry">
+     <rect>
+      <x>210</x>
+      <y>60</y>
+      <width>301</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+font-family: &quot;Inter&quot;;
+font-size: 16pt;
+font-weight: 500;
+}</string>
+    </property>
+    <property name="text">
+     <string>Sistema de Gestión Escolar</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_3">
+    <property name="geometry">
+     <rect>
+      <x>235</x>
+      <y>110</y>
+      <width>251</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+font-family: &quot;Inter&quot;;
+font-size: 24pt;
+font-weight: bold;
+}</string>
+    </property>
+    <property name="text">
+     <string>Iniciar sesión</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_4">
+    <property name="geometry">
+     <rect>
+      <x>300</x>
+      <y>150</y>
+      <width>201</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+font-family: &quot;Inter&quot;;
+font-size: 12pt;
+font-weight: 500;
+}</string>
+    </property>
+    <property name="text">
+     <string>Correo electrónico</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_7">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>220</y>
+      <width>101</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+font-family: &quot;Inter&quot;;
+font-size: 12pt;
+font-weight: 500;
+}</string>
+    </property>
+    <property name="text">
+     <string>Contraseña</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignLeading|Qt::AlignVCenter</set>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_8">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>454</y>
+      <width>170</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+font-family: &quot;Inter&quot;;
+font-size: 11pt;
+color: #64748B;
+}</string>
+    </property>
+    <property name="text">
+     <string>¿No tienes una cuenta?</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignRight|Qt::AlignVCenter</set>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="emailEdit">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>180</y>
+      <width>211</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLineEdit {
+    font-family: &quot;Inter&quot;;
+    font-size: 12pt;
+    font-weight: normal;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+QLineEdit:focus {
+    border: 1px solid #2563EB;
+}</string>
+    </property>
+    <property name="placeholderText">
+     <string>Introduce tu correo electrónico</string>
+    </property>
+    <property name="clearButtonEnabled">
+     <bool>true</bool>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="passwordEdit">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>250</y>
+      <width>211</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLineEdit {
+    font-family: &quot;Inter&quot;;
+    font-size: 12pt;
+    font-weight: normal;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+QLineEdit:focus {
+    border: 1px solid #2563EB;
+}</string>
+    </property>
+    <property name="echoMode">
+     <enum>QLineEdit::Password</enum>
+    </property>
+    <property name="placeholderText">
+     <string>••••••••</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="loginButton">
+    <property name="geometry">
+     <rect>
+      <x>280</x>
+      <y>356</y>
+      <width>161</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-size: 14pt;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+QPushButton:hover {
+    background-color: #1D4ED8;
+}
+
+QPushButton:pressed {
+    background-color: #1E40AF;
+}</string>
+    </property>
+    <property name="text">
+     <string>Iniciar sesión</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="forgotPasswordButton">
+    <property name="geometry">
+     <rect>
+      <x>240</x>
+      <y>414</y>
+      <width>201</width>
+      <height>32</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: transparent;
+    border: none;
+    color: #60A5FA;
+    font-size: 11pt;
+}
+
+QPushButton:hover {
+    text-decoration: underline;
+    color: #93C5FD;
+}</string>
+    </property>
+    <property name="text">
+     <string>¿Olvidaste tu contraseña?</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="registerButton">
+    <property name="geometry">
+     <rect>
+      <x>370</x>
+      <y>454</y>
+      <width>91</width>
+      <height>32</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: transparent;
+    border: none;
+    color: #60A5FA;
+    font-size: 11pt;
+}
+
+QPushButton:hover {
+    text-decoration: underline;
+    color: #93C5FD;
+}</string>
+    </property>
+    <property name="text">
+     <string>Regístrate</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="showPasswordCheck">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>296</y>
+      <width>211</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QCheckBox{
+font-family: &quot;Inter&quot;;
+font-size: 10pt;
+color: #64748B;
+}</string>
+    </property>
+    <property name="text">
+     <string>Mostrar contraseña</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="feedbackLabel">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>318</y>
+      <width>251</width>
+      <height>34</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel{
+font-family: &quot;Inter&quot;;
+font-size: 10pt;
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+    <property name="wordWrap">
+     <bool>true</bool>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <tabstops>
+  <tabstop>emailEdit</tabstop>
+  <tabstop>passwordEdit</tabstop>
+  <tabstop>showPasswordCheck</tabstop>
+  <tabstop>loginButton</tabstop>
+  <tabstop>forgotPasswordButton</tabstop>
+  <tabstop>registerButton</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>
