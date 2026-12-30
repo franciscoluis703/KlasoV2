@@ -86,7 +86,7 @@
       <item alignment="Qt::AlignmentFlag::AlignHCenter">
        <widget class="QLabel" name="label_3">
         <property name="pixmap">
-         <pixmap resource="resources.qrc">:/icons/logo/logo.png</pixmap>
+         <pixmap resource="../../resources.qrc">:/icons/logo/logo.png</pixmap>
         </property>
         <property name="scaledContents">
          <bool>true</bool>
@@ -114,7 +114,7 @@
          <string />
         </property>
         <property name="icon">
-         <iconset resource="resources.qrc">
+         <iconset resource="../../resources.qrc">
           <normaloff>:/icons/menu/dashboard-light.png</normaloff>:/icons/menu/dashboard-light.png</iconset>
         </property>
         <property name="iconSize">
@@ -155,7 +155,7 @@
          <string />
         </property>
         <property name="icon">
-         <iconset resource="resources.qrc">
+         <iconset resource="../../resources.qrc">
           <normaloff>:/icons/menu/institution-light.png</normaloff>:/icons/menu/institution-light.png</iconset>
         </property>
         <property name="iconSize">
@@ -193,7 +193,7 @@
          <string />
         </property>
         <property name="icon">
-         <iconset resource="resources.qrc">
+         <iconset resource="../../resources.qrc">
           <normaloff>:/icons/menu/coordinator-light.png</normaloff>:/icons/menu/coordinator-light.png</iconset>
         </property>
         <property name="iconSize">
@@ -244,7 +244,7 @@
          <string />
         </property>
         <property name="icon">
-         <iconset resource="resources.qrc">
+         <iconset resource="../../resources.qrc">
           <normaloff>:/icons/menu/settings-light.png</normaloff>:/icons/menu/settings-light.png</iconset>
         </property>
         <property name="iconSize">
@@ -282,7 +282,7 @@
          <string />
         </property>
         <property name="icon">
-         <iconset resource="resources.qrc">
+         <iconset resource="../../resources.qrc">
           <normaloff>:/icons/menu/signout-light.png</normaloff>:/icons/menu/signout-light.png</iconset>
         </property>
         <property name="iconSize">
@@ -356,7 +356,7 @@
        <item alignment="Qt::AlignmentFlag::AlignVCenter">
         <widget class="QLabel" name="label_2">
          <property name="pixmap">
-          <pixmap resource="resources.qrc">:/icons/logo/logo.png</pixmap>
+          <pixmap resource="../../resources.qrc">:/icons/logo/logo.png</pixmap>
          </property>
          <property name="scaledContents">
           <bool>true</bool>
@@ -501,7 +501,7 @@
               <string>Dashboard</string>
              </property>
              <property name="icon">
-              <iconset resource="resources.qrc">
+              <iconset resource="../../resources.qrc">
                <normaloff>:/icons/menu/dashboard-light.png</normaloff>:/icons/menu/dashboard-light.png</iconset>
              </property>
              <property name="iconSize">
@@ -560,7 +560,7 @@
                  <string>Institution</string>
                 </property>
                 <property name="icon">
-                 <iconset resource="resources.qrc">
+                 <iconset resource="../../resources.qrc">
                   <normaloff>:/icons/menu/institution-light.png</normaloff>:/icons/menu/institution-light.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -712,7 +712,7 @@
                  <string>Coordinator</string>
                 </property>
                 <property name="icon">
-                 <iconset resource="resources.qrc">
+                 <iconset resource="../../resources.qrc">
                   <normaloff>:/icons/menu/coordinator-light.png</normaloff>:/icons/menu/coordinator-light.png</iconset>
                 </property>
                 <property name="iconSize">
@@ -879,7 +879,7 @@
           <string>Settings</string>
          </property>
          <property name="icon">
-          <iconset resource="resources.qrc">
+          <iconset resource="../../resources.qrc">
            <normaloff>:/icons/menu/settings-light.png</normaloff>:/icons/menu/settings-light.png</iconset>
          </property>
          <property name="iconSize">
@@ -911,7 +911,7 @@
           <string>Sign out</string>
          </property>
          <property name="icon">
-          <iconset resource="resources.qrc">
+          <iconset resource="../../resources.qrc">
            <normaloff>:/icons/menu/signout-light.png</normaloff>:/icons/menu/signout-light.png</iconset>
          </property>
          <property name="iconSize">
@@ -1045,7 +1045,7 @@
                <string />
               </property>
               <property name="icon">
-               <iconset resource="resources.qrc">
+               <iconset resource="../../resources.qrc">
                 <normaloff>:/icons/menu/menu-2.png</normaloff>:/icons/menu/menu-2.png</iconset>
               </property>
               <property name="iconSize">
@@ -1236,7 +1236,7 @@
                   <string />
                  </property>
                  <property name="pixmap">
-                  <pixmap resource="resources.qrc">:/icons/menu/search.png</pixmap>
+                  <pixmap resource="../../resources.qrc">:/icons/menu/search.png</pixmap>
                  </property>
                  <property name="scaledContents">
                   <bool>true</bool>
@@ -1295,7 +1295,7 @@
                <string />
               </property>
               <property name="pixmap">
-               <pixmap resource="resources.qrc">:/icons/menu/profile.png</pixmap>
+               <pixmap resource="../../resources.qrc">:/icons/menu/profile.png</pixmap>
               </property>
               <property name="scaledContents">
                <bool>true</bool>
@@ -4742,7 +4742,7 @@
 </layout>
  </widget>
  <resources>
-  <include location="resources.qrc" />
+  <include location="../../resources.qrc" />
  </resources>
  <connections>
   <connection>

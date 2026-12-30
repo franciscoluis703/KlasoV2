@@ -201,7 +201,7 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
               <string />
              </property>
              <property name="pixmap">
-              <pixmap resource="resources.qrc">:/icons/logo/logo.png</pixmap>
+              <pixmap resource="../../resources.qrc">:/icons/logo/logo.png</pixmap>
              </property>
              <property name="scaledContents">
               <bool>true</bool>
@@ -585,7 +585,7 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
   <tabstop>registerButton</tabstop>
  </tabstops>
  <resources>
-  <include location="resources.qrc" />
+  <include location="../../resources.qrc" />
  </resources>
  <connections />
 </ui>
