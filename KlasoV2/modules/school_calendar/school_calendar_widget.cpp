@@ -157,6 +157,24 @@ SchoolCalendarWidget::SchoolCalendarWidget(SchoolCalendarRepository &repository,
     eventActions->addWidget(deleteButton);
     agendaLayout->addLayout(eventActions);
     m_tabs->addTab(agendaPage, tr("Mi agenda"));
+
+    auto *expiredPage = new QWidget(m_tabs);
+    auto *expiredLayout = new QVBoxLayout(expiredPage);
+    m_expiredEventTable = new QTableWidget(expiredPage);
+    m_expiredEventTable->setColumnCount(5);
+    m_expiredEventTable->setHorizontalHeaderLabels(
+        {tr("Fecha"), tr("Asignatura"), tr("Actividad"), tr("Descripción"), tr("Avisarme")});
+    m_expiredEventTable->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_expiredEventTable->setSelectionMode(QAbstractItemView::SingleSelection);
+    m_expiredEventTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_expiredEventTable->verticalHeader()->hide();
+    for (int column = 0; column < 4; ++column)
+        m_expiredEventTable->horizontalHeader()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    m_expiredEventTable->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
+    m_expiredEventTable->horizontalHeader()->setSectionResizeMode(4, QHeaderView::ResizeToContents);
+    expiredLayout->addWidget(m_expiredEventTable, 1);
+    m_tabs->addTab(expiredPage, tr("Vencidas"));
+
     activities->addWidget(m_tabs, 1);
     body->addLayout(activities, 2);
     root->addLayout(body, 1);
@@ -235,6 +253,30 @@ void SchoolCalendarWidget::refresh()
         empty->setForeground(QColor(QStringLiteral("#64748B")));
         m_eventTable->setItem(0, 0, empty);
         m_eventTable->setSpan(0, 0, 1, m_eventTable->columnCount());
+    }
+
+    m_expiredEventTable->setRowCount(0);
+    for (const SchoolCalendarEvent &event : std::as_const(m_events)) {
+        if (event.date >= QDate::currentDate())
+            continue;
+        const int row = m_expiredEventTable->rowCount();
+        m_expiredEventTable->insertRow(row);
+        const QList<QString> values{event.date.toString(QStringLiteral("dd/MM/yyyy")), event.subject,
+                                    event.title, event.description, reminderText(event.reminderDays)};
+        for (int column = 0; column < values.size(); ++column) {
+            auto *item = new QTableWidgetItem(values.at(column));
+            item->setData(Qt::UserRole, event.id);
+            item->setToolTip(values.at(column));
+            m_expiredEventTable->setItem(row, column, item);
+        }
+        m_expiredEventTable->setRowHeight(row, 36);
+    }
+    if (m_expiredEventTable->rowCount() == 0) {
+        m_expiredEventTable->setRowCount(1);
+        auto *empty = new QTableWidgetItem(tr("No tienes actividades vencidas."));
+        empty->setForeground(QColor(QStringLiteral("#64748B")));
+        m_expiredEventTable->setItem(0, 0, empty);
+        m_expiredEventTable->setSpan(0, 0, 1, m_expiredEventTable->columnCount());
     }
 
     m_suggestionTable->setRowCount(0);

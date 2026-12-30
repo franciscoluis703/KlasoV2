@@ -48,6 +48,7 @@ private:
     QVector<SchoolCalendarEvent> m_suggestions;
     QCalendarWidget *m_calendar = nullptr;
     QTableWidget *m_eventTable = nullptr;
+    QTableWidget *m_expiredEventTable = nullptr;
     QTableWidget *m_suggestionTable = nullptr;
     QTabWidget *m_tabs = nullptr;
     QLabel *m_subtitle = nullptr;
