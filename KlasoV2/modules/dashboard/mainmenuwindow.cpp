@@ -453,7 +453,7 @@ void MainMenuWindow::setupOptionSelection()
     // marcado al volver a entrar.
     if (!menu.wideEntries.isEmpty() && !menu.isHead(menu.wideEntries.first())) {
         QPushButton *home = menu.wideEntries.first();
-        connect(this, &MainMenuWindow::logoutRequested, this, [home] { home->setChecked(true); });
+        connect(this, &MainMenuWindow::logoutRequested, home, [home] { home->setChecked(true); });
     }
 
     // Estado inicial: el que trae el diseño (Dashboard); la barra estrecha lo copia.
