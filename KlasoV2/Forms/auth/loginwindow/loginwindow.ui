@@ -321,6 +321,42 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
           </layout>
          </item>
          <item>
+          <layout class="QVBoxLayout" name="passwordField">
+           <property name="spacing">
+            <number>4</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="passwordLabel">
+             <property name="text">
+              <string>Contraseña</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="passwordEdit">
+             <property name="placeholderText">
+              <string>••••••••</string>
+             </property>
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
           <layout class="QVBoxLayout" name="roleField">
            <property name="spacing">
             <number>4</number>
@@ -354,42 +390,6 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
              </property>
              <property name="placeholderText">
               <string>Selecciona tu rol</string>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </item>
-         <item>
-          <layout class="QVBoxLayout" name="passwordField">
-           <property name="spacing">
-            <number>4</number>
-           </property>
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QLabel" name="passwordLabel">
-             <property name="text">
-              <string>Contraseña</string>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QLineEdit" name="passwordEdit">
-             <property name="placeholderText">
-              <string>••••••••</string>
-             </property>
-             <property name="echoMode">
-              <enum>QLineEdit::Password</enum>
              </property>
             </widget>
            </item>
@@ -577,8 +577,8 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
  </widget>
  <tabstops>
   <tabstop>emailEdit</tabstop>
-  <tabstop>roleCombo</tabstop>
   <tabstop>passwordEdit</tabstop>
+  <tabstop>roleCombo</tabstop>
   <tabstop>showPasswordCheck</tabstop>
   <tabstop>forgotPasswordButton</tabstop>
   <tabstop>loginButton</tabstop>
