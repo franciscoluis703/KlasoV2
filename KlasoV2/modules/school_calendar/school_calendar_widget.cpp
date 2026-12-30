@@ -230,7 +230,6 @@ void SchoolCalendarWidget::refresh()
         showRepositoryError(suggestionsError);
 
     updateCalendarMarks();
-    const QDate shownMonth(m_calendar->yearShown(), m_calendar->monthShown(), 1);
     m_eventTable->setRowCount(0);
     for (const SchoolCalendarEvent &event : std::as_const(m_events)) {
         const int row = m_eventTable->rowCount();
@@ -279,8 +278,6 @@ void SchoolCalendarWidget::refresh()
 
     m_suggestionTable->setRowCount(0);
     for (const SchoolCalendarEvent &suggestion : std::as_const(m_suggestions)) {
-        if (suggestion.date.year() != shownMonth.year() || suggestion.date.month() != shownMonth.month())
-            continue;
         const int row = m_suggestionTable->rowCount();
         m_suggestionTable->insertRow(row);
         const QList<QString> values{suggestion.date.toString(QStringLiteral("dd/MM/yyyy")), suggestion.subject,
@@ -296,7 +293,7 @@ void SchoolCalendarWidget::refresh()
     }
     if (m_suggestionTable->rowCount() == 0) {
         m_suggestionTable->setRowCount(1);
-        auto *empty = new QTableWidgetItem(tr("No hay sugerencias para este mes."));
+        auto *empty = new QTableWidgetItem(tr("No hay sugerencias para este año escolar."));
         empty->setForeground(QColor(QStringLiteral("#64748B")));
         m_suggestionTable->setItem(0, 0, empty);
         m_suggestionTable->setSpan(0, 0, 1, m_suggestionTable->columnCount());
