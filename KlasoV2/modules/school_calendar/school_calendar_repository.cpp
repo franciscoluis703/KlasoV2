@@ -138,6 +138,34 @@ bool SchoolCalendarRepository::open(QString *error)
             "CREATE INDEX IF NOT EXISTS idx_school_calendar_suggestion_filter "
             "ON school_calendar_suggestions(country, curricular_area, school_year, event_date)")))
         return fail(query.lastError().text());
+
+    if (!db.transaction())
+        return fail(db.lastError().text());
+
+    const QString expirationDate = QDate::currentDate().addMonths(-12).toString(Qt::ISODate);
+    QSqlQuery purgeEvents(db);
+    purgeEvents.prepare(QStringLiteral("DELETE FROM school_calendar_events WHERE event_date <= ?"));
+    purgeEvents.addBindValue(expirationDate);
+    if (!purgeEvents.exec()) {
+        const QString message = purgeEvents.lastError().text();
+        db.rollback();
+        return fail(message);
+    }
+
+    QSqlQuery purgeSuggestions(db);
+    purgeSuggestions.prepare(QStringLiteral(
+        "DELETE FROM school_calendar_suggestions WHERE event_date <= ?"));
+    purgeSuggestions.addBindValue(expirationDate);
+    if (!purgeSuggestions.exec()) {
+        const QString message = purgeSuggestions.lastError().text();
+        db.rollback();
+        return fail(message);
+    }
+    if (!db.commit()) {
+        const QString message = db.lastError().text();
+        db.rollback();
+        return fail(message);
+    }
     return true;
 }
 
