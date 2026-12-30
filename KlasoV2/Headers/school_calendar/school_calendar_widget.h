@@ -31,6 +31,7 @@ private slots:
     void editSelectedEvent();
     void deleteSelectedEvent();
     void addSelectedSuggestion();
+    void viewSelectedSuggestion();
     void checkReminders();
 
 private:

@@ -128,6 +128,10 @@ SchoolCalendarWidget::SchoolCalendarWidget(SchoolCalendarRepository &repository,
     suggestionsLayout->addWidget(m_suggestionTable, 1);
     auto *suggestionActions = new QHBoxLayout;
     suggestionActions->addStretch();
+    auto *viewSuggestionButton = new QPushButton(tr("Ver la actividad"), suggestionsPage);
+    viewSuggestionButton->setObjectName(QStringLiteral("viewSuggestionButton"));
+    viewSuggestionButton->setVisible(false);
+    suggestionActions->addWidget(viewSuggestionButton);
     auto *addSuggestionButton = new QPushButton(tr("Agregar a mi agenda"), suggestionsPage);
     suggestionActions->addWidget(addSuggestionButton);
     suggestionsLayout->addLayout(suggestionActions);
@@ -182,6 +186,15 @@ SchoolCalendarWidget::SchoolCalendarWidget(SchoolCalendarRepository &repository,
     connect(addButton, &QPushButton::clicked, this, &SchoolCalendarWidget::addManualEvent);
     connect(addSuggestionButton, &QPushButton::clicked,
             this, &SchoolCalendarWidget::addSelectedSuggestion);
+    connect(viewSuggestionButton, &QPushButton::clicked,
+            this, &SchoolCalendarWidget::viewSelectedSuggestion);
+    connect(m_suggestionTable, &QTableWidget::itemSelectionChanged, this,
+            [this, viewSuggestionButton] {
+                const int row = m_suggestionTable->currentRow();
+                const QTableWidgetItem *item =
+                    row >= 0 ? m_suggestionTable->item(row, 0) : nullptr;
+                viewSuggestionButton->setVisible(item && item->data(Qt::UserRole).isValid());
+            });
     connect(editButton, &QPushButton::clicked, this, &SchoolCalendarWidget::editSelectedEvent);
     connect(deleteButton, &QPushButton::clicked, this, &SchoolCalendarWidget::deleteSelectedEvent);
     connect(m_calendar, &QCalendarWidget::clicked, this, [this] { refresh(); });
@@ -194,7 +207,7 @@ SchoolCalendarWidget::SchoolCalendarWidget(SchoolCalendarRepository &repository,
     connect(m_eventTable, &QTableWidget::cellDoubleClicked, this,
             [this](int, int) { editSelectedEvent(); });
     connect(m_suggestionTable, &QTableWidget::cellDoubleClicked, this,
-            [this](int, int) { addSelectedSuggestion(); });
+            [this](int, int) { viewSelectedSuggestion(); });
 
     m_trayIcon = new QSystemTrayIcon(QApplication::windowIcon(), this);
     m_trayIcon->setToolTip(tr("Avisos del calendario escolar de Klaso"));
@@ -382,6 +395,27 @@ void SchoolCalendarWidget::addSelectedSuggestion()
         m_calendar->setSelectedDate(date);
     m_tabs->setCurrentIndex(1);
     refresh();
+}
+
+void SchoolCalendarWidget::viewSelectedSuggestion()
+{
+    const int row = m_suggestionTable->currentRow();
+    const QTableWidgetItem *item = row >= 0 ? m_suggestionTable->item(row, 0) : nullptr;
+    if (!item || !item->data(Qt::UserRole).isValid())
+        return;
+    const qint64 id = item->data(Qt::UserRole).toLongLong();
+    for (const SchoolCalendarEvent &suggestion : std::as_const(m_suggestions)) {
+        if (suggestion.id != id)
+            continue;
+        const QString details = tr(
+            "Fecha: %1\nAsignatura: %2\nActividad: %3\n\nDescripción:\n%4\n\nAvisarme: %5")
+                                    .arg(suggestion.date.toString(QStringLiteral("dd/MM/yyyy")),
+                                         suggestion.subject, suggestion.title,
+                                         suggestion.description,
+                                         reminderText(suggestion.reminderDays));
+        QMessageBox::information(this, tr("Actividad sugerida"), details);
+        return;
+    }
 }
 
 void SchoolCalendarWidget::editSelectedEvent()
