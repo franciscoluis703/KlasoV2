@@ -3,6 +3,7 @@
 
 #include "userrole.h"
 #include "course_roster_repository.h"
+#include "school_calendar_repository.h"
 #include "school_year_repository.h"
 
 #include <QHash>
@@ -15,6 +16,7 @@ class QPushButton;
 class QStackedWidget;
 class QWidget;
 class CourseOrganizationController;
+class SchoolCalendarWidget;
 
 // Esta clase crea el host de ventana en C++. Cada rol carga el formulario de pantalla que le
 // corresponde; aquí se conserva el comportamiento compartido de navegación y sesión.
@@ -31,12 +33,10 @@ class CourseOrganizationController;
 // pantalla; la lógica permanece compartida. Las entradas de la barra ancha
 // y los iconos de la estrecha tienen que estar en el mismo orden.
 //
-// Cerrar sesión: Sign out, que es la ÚLTIMA entrada de cada barra, pregunta «¿Estás seguro
-// de que quieres cerrar sesión?». Si el usuario responde Sí se emite logoutRequested() y
-// main.cpp lleva al inicio de sesión; si responde No no pasa nada y se queda la opción que
-// tenía seleccionada. También vale un botón con objectName "logoutButton" (QPushButton),
-// que se comporta igual. Solo si el .ui no tuviera ninguno de esos botones, la tecla Esc
-// cierra sesión (sin preguntar) para que la pantalla no sea un callejón sin salida.
+// Cerrar sesión: Sign out, que es la ÚLTIMA entrada de cada barra, emite logoutRequested()
+// y main.cpp lleva al inicio de sesión. También vale un botón con objectName "logoutButton"
+// (QPushButton), que se comporta igual. Solo si el .ui no tuviera ninguno de esos botones,
+// la tecla Esc cierra sesión para que la pantalla no sea un callejón sin salida.
 //
 // Submenús flotantes: solo se abren al pulsar el icono compacto de una sección. Sus opciones
 // aparecen en un QMenu junto al icono y salen de los botones agrupados en el formulario del rol.
@@ -61,7 +61,9 @@ public:
     ~MainMenuWindow() override;
 
     // Instala la interfaz propia del rol y reinicia el estado de navegación.
-    void setRole(UserRole role);
+    void setRole(UserRole role, const QString &userEmail = QString(),
+                 const QString &displayName = QString(), const QString &accountId = QString(),
+                 const QString &curricularArea = QString());
 
 signals:
     // El usuario quiere cerrar sesión y volver al inicio de sesión.
@@ -78,13 +80,16 @@ private:
     void showContentPage(const QString &pageId);
     void setupOptionSelection();
     void setupLogout();
-    void requestLogout();   // pregunta y, si el usuario dice que sí, emite logoutRequested()
-    bool confirmLogout();   // el diálogo «¿Estás seguro de que quieres cerrar sesión?»; true = Sí
+    void requestLogout();
 
     SchoolYearRepository m_schoolYearRepository;
     CourseRosterRepository m_courseRosterRepository;
+    SchoolCalendarRepository m_schoolCalendarRepository;
     QWidget *m_roleMenu = nullptr;
     CourseOrganizationController *m_gradeOrganizationController = nullptr;
+    SchoolCalendarWidget *m_schoolCalendarWidget = nullptr;
+    QString m_userEmail;
+    QString m_curricularArea;
     QString m_selectedSchoolYear = QStringLiteral("2026-2027");
     QStackedWidget *m_contentStack = nullptr;
     QHash<QString, QWidget *> m_contentPages;

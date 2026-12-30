@@ -8,6 +8,7 @@ INCLUDEPATH += \
     $$PWD/Headers/auth/loginwindow \
     $$PWD/Headers/auth/registerwindow \
     $$PWD/Headers/dashboard \
+    $$PWD/Headers/school_calendar \
     $$PWD/Headers/roles/coordinator/academic_monitoring \
     $$PWD/Headers/roles/coordinator/classrooms \
     $$PWD/Headers/roles/coordinator/menu \
@@ -49,6 +50,8 @@ SOURCES += \
     modules/auth/loginwindow/loginwindow.cpp \
     modules/auth/registerwindow/registerwindow.cpp \
     modules/dashboard/mainmenuwindow.cpp \
+    modules/school_calendar/school_calendar_repository.cpp \
+    modules/school_calendar/school_calendar_widget.cpp \
     modules/roles/coordinator/academic_monitoring/coordinator_academic_monitoring.cpp \
     modules/roles/coordinator/classrooms/coordinator_classrooms.cpp \
     modules/roles/coordinator/menu/rolemenu_coordinator.cpp \
@@ -91,6 +94,8 @@ HEADERS += \
     Headers/auth/loginwindow/loginwindow.h \
     Headers/auth/registerwindow/registerwindow.h \
     Headers/dashboard/mainmenuwindow.h \
+    Headers/school_calendar/school_calendar_repository.h \
+    Headers/school_calendar/school_calendar_widget.h \
     Headers/roles/coordinator/academic_monitoring/coordinator_academic_monitoring.h \
     Headers/roles/coordinator/classrooms/coordinator_classrooms.h \
     Headers/roles/coordinator/menu/rolemenu_coordinator.h \

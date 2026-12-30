@@ -2,6 +2,7 @@
 #include "classrooms_controller.h"
 #include "menupagefactory.h"
 #include "school_year_selector_controller.h"
+#include "school_calendar_widget.h"
 #include "rolemenu_coordinator.h"
 #include "rolemenu_parent.h"
 #include "rolemenu_student.h"
@@ -12,8 +13,8 @@
 #include <QFrame>
 #include <QHash>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QMenu>
-#include <QMessageBox>
 #include <QPointer>
 #include <QPushButton>
 #include <QScrollArea>
@@ -131,9 +132,13 @@ MainMenuWindow::MainMenuWindow(QWidget *parent)
 
 // Instala la pantalla completa del rol. El formulario de cada rol trae su cabecera, navegación y
 // área de contenido; el comportamiento de navegación y sesión se mantiene compartido aquí.
-void MainMenuWindow::setRole(UserRole role)
+void MainMenuWindow::setRole(UserRole role, const QString &userEmail, const QString &displayName,
+                             const QString &accountId, const QString &curricularArea)
 {
     m_gradeOrganizationController = nullptr;
+    m_schoolCalendarWidget = nullptr;
+    m_userEmail = userEmail.trimmed();
+    m_curricularArea = curricularArea.trimmed();
     delete m_wideGroup;
     m_wideGroup = nullptr;
     delete m_narrowGroup;
@@ -149,6 +154,25 @@ void MainMenuWindow::setRole(UserRole role)
     if (!m_roleMenu) {
         qWarning("MainMenuWindow: no hay un diseño para el rol seleccionado");
         return;
+    }
+
+    auto *nameLabel = m_roleMenu->findChild<QLabel *>(QStringLiteral("label_4"));
+    auto *profileDetailsLabel = m_roleMenu->findChild<QLabel *>(QStringLiteral("label_7"));
+    if (!nameLabel || !profileDetailsLabel)
+        qWarning("MainMenuWindow: el encabezado del rol no contiene label_4 y label_7");
+    if (nameLabel)
+        nameLabel->setText(displayName.trimmed().isEmpty() ? tr("Usuario") : displayName.trimmed());
+    if (profileDetailsLabel) {
+        const QString shownId = accountId.trimmed().isEmpty()
+                                    ? tr("No disponible")
+                                    : accountId.trimmed();
+        const QString shownArea = curricularArea.trimmed().isEmpty()
+                                      ? tr("No especificada")
+                                      : curricularArea.trimmed();
+        const QString details = tr("ID: %1 · Asignatura: %2").arg(shownId, shownArea);
+        profileDetailsLabel->setText(details);
+        profileDetailsLabel->setToolTip(details);
+        profileDetailsLabel->setWordWrap(true);
     }
 
     // Oculta la barra lateral de iconos al iniciar el menú para el rol seleccionado.
@@ -242,6 +266,18 @@ void MainMenuWindow::setupContentPages(UserRole role)
         const QString pageId = page->property("pageId").toString();
         if (pageId.isEmpty())
             continue;
+        if (pageId == QStringLiteral("school_calendar")) {
+            auto *calendar = new SchoolCalendarWidget(m_schoolCalendarRepository, m_userEmail,
+                m_curricularArea, m_selectedSchoolYear,
+                role == UserRole::Teacher || role == UserRole::Coordinator,
+                m_contentStack);
+            m_contentStack->removeWidget(page);
+            m_contentStack->insertWidget(index, calendar);
+            delete page;
+            m_contentPages.insert(pageId, calendar);
+            m_schoolCalendarWidget = calendar;
+            continue;
+        }
         m_contentPages.insert(pageId, page);
         MenuPageFactory::setupPage(page, pageId);
         if (role == UserRole::Teacher && pageId == QStringLiteral("grade_organization"))
@@ -253,6 +289,16 @@ void MainMenuWindow::setupContentPages(UserRole role)
     auto addPage = [this, role](QPushButton *button) {
         if (!button || m_contentPages.contains(button->objectName()))
             return;
+        if (button->objectName() == QStringLiteral("school_calendar")) {
+            auto *calendar = new SchoolCalendarWidget(m_schoolCalendarRepository, m_userEmail,
+                m_curricularArea, m_selectedSchoolYear,
+                role == UserRole::Teacher || role == UserRole::Coordinator,
+                m_contentStack);
+            m_contentPages.insert(button->objectName(), calendar);
+            m_contentStack->addWidget(calendar);
+            m_schoolCalendarWidget = calendar;
+            return;
+        }
         QWidget *page = MenuPageFactory::createPage(button->objectName(), role, m_contentStack);
         if (!page)
             return;
@@ -298,6 +344,8 @@ void MainMenuWindow::setupSchoolYearSelector()
             m_selectedSchoolYear = schoolYear;
             if (m_gradeOrganizationController)
                 m_gradeOrganizationController->setSchoolYear(schoolYear);
+            if (m_schoolCalendarWidget)
+                m_schoolCalendarWidget->setSchoolYear(schoolYear);
         });
 }
 
@@ -416,20 +464,21 @@ void MainMenuWindow::setupOptionSelection()
     }
 }
 
-// Los dos botones Sign out (barra ancha y estrecha: la última entrada de cada una) y, si el
-// diseño lo trae, un botón llamado logoutButton preguntan antes de cerrar sesión.
+// Conecta los botones de salida por nombre o texto, sin depender de su posición en el diseño.
 void MainMenuWindow::setupLogout()
 {
-    const MenuStructure menu = readMenuStructure(this);
-    QList<QPushButton *> buttons;
-    if (!menu.wideEntries.isEmpty() && !menu.isHead(menu.wideEntries.last()))
-        buttons.append(menu.wideEntries.last());
-    if (!menu.narrowIcons.isEmpty())
-        buttons.append(menu.narrowIcons.last());
-    if (auto *extra = findChild<QPushButton *>(QStringLiteral("logoutButton")))
-        buttons.append(extra);
-
-    for (QPushButton *button : std::as_const(buttons)) {
+    for (QPushButton *button : m_roleMenu->findChildren<QPushButton *>()) {
+        const QString objectName = button->objectName();
+        const bool namedLogout = objectName.compare(QStringLiteral("logoutButton"),
+                                                     Qt::CaseInsensitive) == 0
+                                 || objectName.startsWith(QStringLiteral("singout"),
+                                                          Qt::CaseInsensitive);
+        const bool labeledLogout = button->text().trimmed().compare(
+                                       QStringLiteral("Sign out"), Qt::CaseInsensitive) == 0
+                                   || button->toolTip().trimmed().compare(
+                                       QStringLiteral("Sign out"), Qt::CaseInsensitive) == 0;
+        if (!namedLogout && !labeledLogout)
+            continue;
         m_hasLogoutButton = true;
         connect(button, &QPushButton::clicked, this, &MainMenuWindow::requestLogout);
     }
@@ -437,32 +486,7 @@ void MainMenuWindow::setupLogout()
 
 void MainMenuWindow::requestLogout()
 {
-    if (confirmLogout()) {
-        emit logoutRequested();
-        return;
-    }
-    // «No»: Sign out se desmarca devolviendo la selección a donde estaba (sin reabrir un
-    // desplegable que el usuario haya cerrado mientras tanto).
-    if (m_lastOption) {
-        m_restoringSelection = true;
-        m_lastOption->setChecked(true);
-        m_restoringSelection = false;
-    }
-}
-
-bool MainMenuWindow::confirmLogout()
-{
-    QMessageBox box(QMessageBox::Question, tr("Cerrar sesión"),
-                    tr("¿Estás seguro de que quieres cerrar sesión?"),
-                    QMessageBox::Yes | QMessageBox::No, this);
-    box.setObjectName(QStringLiteral("logoutConfirmBox"));
-    box.setInformativeText(tr("Volverás a la pantalla de inicio de sesión."));
-    box.button(QMessageBox::Yes)->setText(tr("Sí"));
-    box.button(QMessageBox::No)->setText(tr("No"));
-    // Lo seguro por defecto: Intro o Esc no cierran la sesión.
-    box.setDefaultButton(QMessageBox::No);
-    box.setEscapeButton(QMessageBox::No);
-    return box.exec() == QMessageBox::Yes;
+    emit logoutRequested();
 }
 
 MainMenuWindow::~MainMenuWindow() = default;

@@ -101,6 +101,21 @@ QString AuthService::otherCurricularArea()
     return QStringLiteral("Otra");
 }
 
+QStringList AuthService::curricularAreas()
+{
+    return {
+        QStringLiteral("Matemática"),
+        QStringLiteral("Lengua Española"),
+        QStringLiteral("Ciencias Sociales"),
+        QStringLiteral("Ciencias de la Naturaleza"),
+        QStringLiteral("Lenguas Extranjeras"),
+        QStringLiteral("Educación Física"),
+        QStringLiteral("Educación Artística"),
+        QStringLiteral("Formación Integral Humana y Religiosa"),
+        otherCurricularArea()
+    };
+}
+
 QString AuthService::normalizeEmployeeCode(const QString &code)
 {
     return code.trimmed().toUpper();
@@ -192,6 +207,7 @@ bool AuthService::createSchema(QString *error)
                             " last_name TEXT NOT NULL DEFAULT '',"
                             " email TEXT NOT NULL UNIQUE,"
                             " phone TEXT NOT NULL DEFAULT '',"
+                            " country TEXT NOT NULL DEFAULT '',"
                             " employee_code TEXT NOT NULL DEFAULT '',"
                             " account_id TEXT NOT NULL DEFAULT '',"
                             " role TEXT NOT NULL DEFAULT '',"
@@ -220,7 +236,8 @@ bool AuthService::createSchema(QString *error)
             columns.insert(q.value(1).toString());
     }
     for (const QString &column : {QStringLiteral("first_name"), QStringLiteral("last_name"),
-                                  QStringLiteral("phone"), QStringLiteral("employee_code"),
+                                  QStringLiteral("phone"), QStringLiteral("country"),
+                                  QStringLiteral("employee_code"),
                                   QStringLiteral("curricular_area"),
                                   QStringLiteral("curricular_area_other"),
                                   QStringLiteral("account_id"), QStringLiteral("role")}) {
@@ -295,7 +312,8 @@ AuthService::LoginResult AuthService::login(const QString &emailInput, const QSt
     bool found = false;
     {
         QSqlQuery q(db);
-        q.prepare(QStringLiteral("SELECT id, name, password_hash, salt, iterations, account_id, role"
+        q.prepare(QStringLiteral("SELECT id, name, password_hash, salt, iterations, account_id, role, country,"
+                                 " curricular_area, curricular_area_other"
                                  " FROM users WHERE email = ?"));
         q.addBindValue(email);
         if (!q.exec())
@@ -310,6 +328,13 @@ AuthService::LoginResult AuthService::login(const QString &emailInput, const QSt
             iterations = q.value(4).toInt();
             user.accountId = q.value(5).toString();
             user.role = q.value(6).toString();
+            user.country = q.value(7).toString();
+            user.curricularArea = q.value(8).toString().trimmed();
+            if (user.curricularArea.compare(otherCurricularArea(), Qt::CaseInsensitive) == 0) {
+                const QString otherArea = q.value(9).toString().trimmed();
+                if (!otherArea.isEmpty())
+                    user.curricularArea = otherArea;
+            }
         }
     }
     if (!found) {
@@ -376,6 +401,7 @@ AuthService::RegisterStatus AuthService::registerUser(const Registration &r, QSt
     const QString lastName = r.lastName.trimmed();
     const QString email = normalizeEmail(r.email);
     const QString phone = r.phone.trimmed();
+    const QString country = r.country.trimmed().toUpper();
     const QString code = normalizeEmployeeCode(r.employeeCode);
     const QString role = r.role.trimmed();
     QString area = r.curricularArea.trimmed();
@@ -389,7 +415,8 @@ AuthService::RegisterStatus AuthService::registerUser(const Registration &r, QSt
     if (firstName.isEmpty() || firstName.size() > maxNameLength
         || lastName.isEmpty() || lastName.size() > maxNameLength
         || !isValidEmail(email) || !passwordProblem(r.password).isEmpty()
-        || !isValidPhone(phone) || (!code.isEmpty() && !isValidEmployeeCode(code))
+        || !isValidPhone(phone) || country.size() != 2
+        || (!code.isEmpty() && !isValidEmployeeCode(code))
         || !UserRoles::fromId(role).has_value()
         || area.isEmpty() || area.size() > maxCurricularAreaLength
         || (isOtherArea && (areaOther.isEmpty() || areaOther.size() > maxCurricularAreaLength)))
@@ -414,15 +441,16 @@ AuthService::RegisterStatus AuthService::registerUser(const Registration &r, QSt
     }
 
     QSqlQuery q(db);
-    q.prepare(QStringLiteral("INSERT INTO users (name, first_name, last_name, email, phone, employee_code,"
+    q.prepare(QStringLiteral("INSERT INTO users (name, first_name, last_name, email, phone, country, employee_code,"
                              " curricular_area, curricular_area_other, role,"
                              " password_hash, salt, iterations, created_at)"
-                             " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"));
+                             " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"));
     q.addBindValue(firstName + QLatin1Char(' ') + lastName);
     q.addBindValue(firstName);
     q.addBindValue(lastName);
     q.addBindValue(email);
     q.addBindValue(phone);
+    q.addBindValue(country);
     q.addBindValue(code.isNull() ? QStringLiteral("") : code); // sin código = vacío (no NULL)
     q.addBindValue(area);
     q.addBindValue(areaOther.isNull() ? QStringLiteral("") : areaOther);

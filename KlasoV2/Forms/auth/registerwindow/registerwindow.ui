@@ -548,7 +548,7 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
              </item>
             </layout>
            </item>
-           <item row="4" column="1">
+           <item row="5" column="0">
             <layout class="QVBoxLayout" name="employeeCodeField">
              <property name="spacing">
               <number>4</number>
@@ -581,7 +581,46 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
              </item>
             </layout>
            </item>
-           <item row="5" column="0">
+           <item row="4" column="1">
+            <layout class="QVBoxLayout" name="countryField">
+             <property name="spacing">
+              <number>4</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="countryLabel">
+               <property name="text">
+                <string>País</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="countryCombo">
+               <property name="cursor">
+                <cursorShape>PointingHandCursor</cursorShape>
+               </property>
+               <property name="currentIndex">
+                <number>-1</number>
+               </property>
+               <property name="placeholderText">
+                <string>Selecciona tu país</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="5" column="1">
             <layout class="QVBoxLayout" name="roleField">
              <property name="spacing">
               <number>4</number>
@@ -620,7 +659,7 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
              </item>
             </layout>
            </item>
-           <item row="5" column="1">
+           <item row="6" column="0">
             <layout class="QVBoxLayout" name="curricularAreaField">
              <property name="spacing">
               <number>4</number>
@@ -640,7 +679,7 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
              <item>
               <widget class="QLabel" name="curricularAreaLabel">
                <property name="text">
-                <string>Área curricular</string>
+                <string>Asignatura</string>
                </property>
               </widget>
              </item>
@@ -653,53 +692,8 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
                 <number>-1</number>
                </property>
                <property name="placeholderText">
-                <string>Selecciona tu área curricular</string>
+                <string>Selecciona tu asignatura</string>
                </property>
-               <item>
-                <property name="text">
-                 <string>Matemática</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Lengua Española</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Ciencias Sociales</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Ciencias de la Naturaleza</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Lenguas Extranjeras</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Educación Física</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Educación Artística</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Formación Integral Humana y Religiosa</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Otra</string>
-                </property>
-               </item>
               </widget>
              </item>
             </layout>
@@ -731,7 +725,7 @@ QComboBox QAbstractItemView::item { min-height: 30px; padding-left: 6px; }
              <item>
               <widget class="QLineEdit" name="otherAreaEdit">
                <property name="placeholderText">
-                <string>Escribe tu área curricular</string>
+                <string>Escribe tu asignatura</string>
                </property>
               </widget>
              </item>

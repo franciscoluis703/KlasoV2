@@ -38,7 +38,8 @@ signals:
     // Se emite cuando las credenciales son correctas y el rol elegido en el campo «Rol» es el de
     // la cuenta (el que se eligió al registrarse: ver userrole.h). Aquí se engancha la pantalla
     // siguiente de la aplicación.
-    void loginSucceeded(const QString &name, const QString &email, UserRole role);
+    void loginSucceeded(const QString &name, const QString &email, const QString &accountId,
+                        const QString &curricularArea, UserRole role);
 
 private slots:
     void attemptLogin();

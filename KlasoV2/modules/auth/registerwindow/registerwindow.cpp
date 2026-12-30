@@ -10,9 +10,13 @@
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
+#include <QLocale>
+#include <QMap>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QStyle>
+
+#include <algorithm>
 
 namespace {
 
@@ -38,6 +42,42 @@ void refreshEmptyStyle(QComboBox *combo)
     combo->style()->polish(combo);
 }
 
+void populateCountries(QComboBox *combo)
+{
+    QMap<QString, QString> countries;
+    for (const QLocale &locale : QLocale::matchingLocales(
+             QLocale::AnyLanguage, QLocale::AnyScript, QLocale::AnyTerritory)) {
+        const QLocale::Territory territory = locale.territory();
+        const QString code = QLocale::territoryToCode(territory);
+        if (code.size() != 2 || countries.contains(code))
+            continue;
+
+        QString name = QLocale::territoryToString(territory).trimmed();
+        if (name.isEmpty())
+            continue;
+        countries.insert(code, name);
+    }
+
+    for (const QLocale &locale : QLocale::matchingLocales(
+             QLocale::Spanish, QLocale::AnyScript, QLocale::AnyTerritory)) {
+        const QString code = QLocale::territoryToCode(locale.territory());
+        const QString name = locale.nativeTerritoryName().trimmed();
+        if (countries.contains(code) && !name.isEmpty())
+            countries[code] = name;
+    }
+
+    QStringList codes = countries.keys();
+    std::sort(codes.begin(), codes.end(), [&countries](const QString &left, const QString &right) {
+        const int order = QString::localeAwareCompare(countries.value(left), countries.value(right));
+        return order == 0 ? left < right : order < 0;
+    });
+    for (const QString &code : codes)
+        combo->addItem(countries.value(code), code);
+
+    combo->setCurrentIndex(-1);
+    refreshEmptyStyle(combo);
+}
+
 } // namespace
 
 RegisterWindow::RegisterWindow(AuthService &auth, QWidget *parent)
@@ -57,6 +97,7 @@ RegisterWindow::RegisterWindow(AuthService &auth, QWidget *parent)
     m_phoneEdit = findWidget<QLineEdit>(this, "phoneEdit", &missing);
     m_employeeCodeEdit = findWidget<QLineEdit>(this, "employeeCodeEdit", &missing);
     m_roleCombo = findWidget<QComboBox>(this, "roleCombo", &missing);
+    m_countryCombo = findWidget<QComboBox>(this, "countryCombo", &missing);
     m_curricularAreaCombo = findWidget<QComboBox>(this, "curricularAreaCombo", &missing);
     m_otherAreaEdit = findWidget<QLineEdit>(this, "otherAreaEdit", &missing);
     m_createButton = findWidget<QPushButton>(this, "createButton", &missing);
@@ -83,6 +124,13 @@ RegisterWindow::RegisterWindow(AuthService &auth, QWidget *parent)
     m_employeeCodeEdit->setMaxLength(AuthService::maxEmployeeCodeLength);
     m_otherAreaEdit->setMaxLength(AuthService::maxCurricularAreaLength);
 
+    populateCountries(m_countryCombo);
+    connect(m_countryCombo, &QComboBox::currentIndexChanged, this, [this] {
+        refreshEmptyStyle(m_countryCombo);
+        if (m_errorLabel)
+            m_errorLabel->clear();
+    });
+
     // Rol: sus opciones salen de UserRoles (cada una guarda su id como dato) y empieza sin elegir.
     m_roleCombo->clear();
     for (UserRole role : UserRoles::all())
@@ -91,7 +139,9 @@ RegisterWindow::RegisterWindow(AuthService &auth, QWidget *parent)
     connect(m_roleCombo, &QComboBox::currentIndexChanged, this, &RegisterWindow::onRoleChanged);
     onRoleChanged();
 
-    // Área curricular: empieza sin elegir y el campo "¿Cuál?" solo aparece con "Otra".
+    // Asignatura: empieza sin elegir y el campo "¿Cuál?" solo aparece con "Otra".
+    m_curricularAreaCombo->clear();
+    m_curricularAreaCombo->addItems(AuthService::curricularAreas());
     m_curricularAreaCombo->setCurrentIndex(-1);
     connect(m_curricularAreaCombo, &QComboBox::currentIndexChanged,
             this, &RegisterWindow::onAreaChanged);
@@ -192,6 +242,8 @@ void RegisterWindow::clearForm()
 {
     for (QLineEdit *edit : allEdits())
         edit->clear();
+    m_countryCombo->setCurrentIndex(-1);
+    refreshEmptyStyle(m_countryCombo);
     m_roleCombo->setCurrentIndex(-1);
     m_curricularAreaCombo->setCurrentIndex(-1); // oculta también el campo "¿Cuál?"
     if (m_showPasswordCheck)
@@ -215,6 +267,7 @@ void RegisterWindow::submit()
     data.email = m_emailEdit->text().trimmed();
     data.password = m_passwordEdit->text();
     data.phone = m_phoneEdit->text().trimmed();
+    data.country = m_countryCombo->currentData().toString();
     data.employeeCode = m_employeeCodeEdit->text().trimmed();
 
     // Se valida en el mismo orden en que se ve el formulario.
@@ -236,6 +289,8 @@ void RegisterWindow::submit()
         return showError(tr("Introduce tu teléfono."), m_phoneEdit);
     if (!AuthService::isValidPhone(data.phone))
         return showError(tr("El teléfono no es válido."), m_phoneEdit);
+    if (m_countryCombo->currentIndex() < 0)
+        return showError(tr("Selecciona tu país."), m_countryCombo);
     // El código de empleado es opcional: solo se comprueba si se ha escrito.
     if (!data.employeeCode.isEmpty() && !AuthService::isValidEmployeeCode(data.employeeCode))
         return showError(tr("El código de empleado no es válido (sin espacios, máximo %1 caracteres).")
@@ -245,12 +300,12 @@ void RegisterWindow::submit()
         return showError(tr("Selecciona tu rol."), m_roleCombo);
     data.role = m_roleCombo->currentData().toString();
     if (m_curricularAreaCombo->currentIndex() < 0)
-        return showError(tr("Selecciona tu área curricular."), m_curricularAreaCombo);
+        return showError(tr("Selecciona tu asignatura."), m_curricularAreaCombo);
     if (isOtherAreaSelected()) {
         data.curricularArea = AuthService::otherCurricularArea();
         data.curricularAreaOther = m_otherAreaEdit->text().trimmed();
         if (data.curricularAreaOther.isEmpty())
-            return showError(tr("Indica cuál es tu área curricular."), m_otherAreaEdit);
+            return showError(tr("Indica cuál es tu asignatura."), m_otherAreaEdit);
     } else {
         data.curricularArea = m_curricularAreaCombo->currentText().trimmed();
     }

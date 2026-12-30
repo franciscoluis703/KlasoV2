@@ -68,8 +68,9 @@ int main(int argc, char *argv[])
     // Inicio de sesión correcto -> menú principal con el diseño del rol elegido;
     // cerrar sesión -> de nuevo al login, vacío.
     QObject::connect(&login, &LoginWindow::loginSucceeded, &mainMenu,
-                     [&](const QString &, const QString &, UserRole role) {
-                         mainMenu.setRole(role);
+                     [&](const QString &name, const QString &email, const QString &accountId,
+                         const QString &curricularArea, UserRole role) {
+                         mainMenu.setRole(role, email, name, accountId, curricularArea);
                          switchScreenKeepingSize(login, mainMenu);
                      });
     QObject::connect(&mainMenu, &MainMenuWindow::logoutRequested, &login, [&] {

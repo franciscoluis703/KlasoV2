@@ -427,12 +427,12 @@
 
   /* El puntero resalta las opciones al pasar por encima. */
   QPushButton:hover,
-  .QFrame > QPushButton:hover,
-  .QFrame .QFrame > QPushButton:hover {
+  .QFrame &gt; QPushButton:hover,
+  .QFrame .QFrame &gt; QPushButton:hover {
       background-color: rgba(42, 57, 50, 128);
   }
   QPushButton:checked:hover,
-  .QFrame .QFrame > QPushButton:checked:hover {
+  .QFrame .QFrame &gt; QPushButton:checked:hover {
       background-color: rgba(38, 54, 47, 128);
   }
 </string>
@@ -1186,7 +1186,7 @@
                 </font>
                </property>
                <property name="text">
-                <string>Hello, Francisco</string>
+                <string>Usuario</string>
                </property>
               </widget>
              </item>
@@ -1194,14 +1194,14 @@
               <widget class="QLabel" name="label_7">
                <property name="font">
                 <font>
-                 <pointsize>10</pointsize>
+                 <pointsize>12</pointsize>
                 </font>
                </property>
                <property name="styleSheet">
                 <string notr="true">color: #64748B;</string>
                </property>
                <property name="text">
-                <string>Your teaching, organized in one place...</string>
+                <string>ID: No disponible · Asignatura: No especificada</string>
                </property>
               </widget>
              </item>
@@ -1234,7 +1234,7 @@
             <widget class="QLabel" name="label_10">
              <property name="font">
               <font>
-               <pointsize>12</pointsize>
+               <pointsize>15</pointsize>
                <bold>true</bold>
               </font>
              </property>
@@ -1264,7 +1264,7 @@
                </property>
                <property name="font">
                 <font>
-                 <pointsize>11</pointsize>
+                 <pointsize>12</pointsize>
                  <bold>true</bold>
                 </font>
                </property>
@@ -1296,7 +1296,7 @@
                 <string>Crear un nuevo año escolar</string>
                </property>
                <property name="styleSheet">
-                <string notr="true">QPushButton { color: #2563EB; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; font-size: 10px; font-weight: 600; } QPushButton:hover { background: #DBEAFE; }</string>
+                <string notr="true">QPushButton { color: #3C7E44; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; font-size: 10px; font-weight: 600; } QPushButton:hover { background: #DBEAFE; }</string>
                </property>
                <property name="text">
                 <string>Add School Year</string>
@@ -6390,12 +6390,12 @@
               <widget class="QLabel" name="courseOrganizationTitle">
                <property name="font">
                 <font>
-                 <pointsize>24</pointsize>
+                 <pointsize>15</pointsize>
                  <bold>true</bold>
                 </font>
                </property>
                <property name="styleSheet">
-                <string>color: #0F172A;</string>
+                <string notr="true"/>
                </property>
                <property name="text">
                 <string>Estudiantes por curso</string>
@@ -6405,7 +6405,7 @@
              <item>
               <widget class="QLabel" name="courseOrganizationDescription">
                <property name="styleSheet">
-                <string>color: #64748B;</string>
+                <string notr="true">color: #64748B;</string>
                </property>
                <property name="text">
                 <string>Organiza las matrículas desde Inicial hasta 9.º, por curso y sección.</string>
@@ -6628,7 +6628,7 @@
              <item>
               <widget class="QPushButton" name="assignStudentButton_course_organization">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 9px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string notr="true">QPushButton { background: #3C7E44; color: white; border: none; border-radius: 8px; padding: 9px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
                </property>
                <property name="text">
                 <string>Asignar estudiante</string>

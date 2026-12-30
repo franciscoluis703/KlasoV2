@@ -95,7 +95,8 @@ void LoginWindow::attemptLogin()
         ui->passwordEdit->clear();
         ui->showPasswordCheck->setChecked(false);
         showSuccess(tr("¡Bienvenido/a, %1!").arg(result.user.name));
-        emit loginSucceeded(result.user.name, result.user.email, *role);
+        emit loginSucceeded(result.user.name, result.user.email, result.user.accountId,
+                            result.user.curricularArea, *role);
         return;
 
     case AuthService::LoginStatus::InvalidCredentials:

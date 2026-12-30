@@ -25,7 +25,7 @@ QT_END_NAMESPACE
 //   obligatorios   firstNameEdit (nombres), lastNameEdit (apellidos), emailEdit,
 //                  confirmEmailEdit, passwordEdit, confirmPasswordEdit,
 //                  phoneEdit, employeeCodeEdit, otherAreaEdit        (QLineEdit)
-//                  curricularAreaCombo, roleCombo                    (QComboBox)
+//                  countryCombo, curricularAreaCombo, roleCombo      (QComboBox)
 //                  createButton                                      (QPushButton)
 //   opcionales     errorLabel          (QLabel)      mensajes de error; si no existe
 //                                                    se muestran en un aviso emergente
@@ -92,6 +92,7 @@ private:
     QLineEdit *m_phoneEdit = nullptr;
     QLineEdit *m_employeeCodeEdit = nullptr;
     QComboBox *m_roleCombo = nullptr;
+    QComboBox *m_countryCombo = nullptr;
     QComboBox *m_curricularAreaCombo = nullptr;
     QLineEdit *m_otherAreaEdit = nullptr;
     QPushButton *m_createButton = nullptr;

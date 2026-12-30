@@ -2,6 +2,7 @@
 #define AUTHSERVICE_H
 
 #include <QString>
+#include <QStringList>
 
 // Usuarios y autenticación sobre una base de datos SQLite local.
 //
@@ -23,6 +24,8 @@ public:
         QString accountId;     // ID único generado al registrarse, p. ej. "KLA-000001"
         QString name;
         QString email;
+        QString country;      // código ISO de dos letras elegido al registrarse
+        QString curricularArea;
         QString role;          // id del rol elegido al registrarse (UserRoles::id); vacío solo en
                                // cuentas anteriores a que existiera el rol, hasta su primer inicio de sesión
     };
@@ -45,9 +48,10 @@ public:
         QString email;
         QString password;
         QString phone;
+        QString country;       // código ISO de dos letras del país elegido
         QString role;          // id de un rol (UserRoles::id): institution, coordinator, teacher, student, parent
         QString employeeCode;  // opcional (puede ir vacío); si se da, es único en toda la base
-        QString curricularArea;       // área curricular elegida; "Otra" si no es ninguna de la lista
+        QString curricularArea;       // asignatura elegida; "Otra" si no es ninguna de la lista
         QString curricularAreaOther;  // obligatoria solo si curricularArea es "Otra": el área que escribió
     };
 
@@ -95,6 +99,7 @@ public:
     static QString normalizeEmployeeCode(const QString &code);
     // Valor de Registration::curricularArea para la opción "Otra" (sin distinguir mayúsculas).
     static QString otherCurricularArea();
+    static QStringList curricularAreas();
 
 private:
     bool createSchema(QString *error);
