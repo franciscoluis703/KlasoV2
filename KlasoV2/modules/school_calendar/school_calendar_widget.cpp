@@ -187,6 +187,10 @@ SchoolCalendarWidget::SchoolCalendarWidget(SchoolCalendarRepository &repository,
     connect(m_calendar, &QCalendarWidget::clicked, this, [this] { refresh(); });
     connect(m_calendar, &QCalendarWidget::currentPageChanged, this,
             [this](int, int) { refresh(); });
+    connect(m_tabs, &QTabWidget::currentChanged, this, [this](int index) {
+        if (index == 0)
+            refresh();
+    });
     connect(m_eventTable, &QTableWidget::cellDoubleClicked, this,
             [this](int, int) { editSelectedEvent(); });
     connect(m_suggestionTable, &QTableWidget::cellDoubleClicked, this,
