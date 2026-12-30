@@ -31,7 +31,7 @@ bool loadAccountCalendarProfile(const QSqlDatabase &database, const QString &ema
 {
     QSqlQuery query(database);
     query.prepare(QStringLiteral(
-        "SELECT country, curricular_area, role FROM users WHERE email = ?"));
+        "SELECT country, curricular_area, curricular_area_other, role FROM users WHERE email = ?"));
     query.addBindValue(email.trimmed().toCaseFolded());
     if (!query.exec()) {
         if (error)
@@ -45,8 +45,13 @@ bool loadAccountCalendarProfile(const QSqlDatabase &database, const QString &ema
     }
 
     profile.country = query.value(0).toString().trimmed().toUpper();
-    profile.curricularArea = query.value(1).toString().trimmed().toCaseFolded();
-    profile.role = query.value(2).toString();
+    profile.curricularArea = query.value(1).toString().trimmed();
+    if (profile.curricularArea.compare(AuthService::otherCurricularArea(),
+                                       Qt::CaseInsensitive) == 0) {
+        profile.curricularArea = query.value(2).toString().trimmed();
+    }
+    profile.curricularArea = profile.curricularArea.toCaseFolded();
+    profile.role = query.value(3).toString();
     if (profile.country.size() != 2 || profile.curricularArea.isEmpty()) {
         if (error)
             *error = QStringLiteral("La cuenta debe tener país y asignatura para usar sugerencias.");
