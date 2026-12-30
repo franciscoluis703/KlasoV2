@@ -475,10 +475,11 @@ void SchoolCalendarWidget::editEvent(SchoolCalendarEvent event, bool isNew)
     QCheckBox *publishSuggestionCheck = nullptr;
     if (isNew && m_canPublishSuggestions) {
         publishSuggestionCheck = new QCheckBox(tr("Publicar como sugerencia anónima"), &dialog);
+        publishSuggestionCheck->setChecked(true);
         layout->addWidget(publishSuggestionCheck);
         auto *publicationNotice = new QLabel(
-            tr("Al marcarla, se compartirá anónimamente con usuarios del mismo país, asignatura "
-               "seleccionada y año escolar. Si no, quedará solo en tu agenda."),
+            tr("Se compartirá anónimamente con usuarios del mismo país, asignatura seleccionada y "
+               "año escolar. Desmárcala para mantenerla solo en tu agenda."),
             &dialog);
         publicationNotice->setWordWrap(true);
         publicationNotice->setStyleSheet(QStringLiteral("color: #475569;"));
