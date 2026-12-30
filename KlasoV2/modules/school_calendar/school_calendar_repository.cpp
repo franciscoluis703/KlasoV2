@@ -227,6 +227,7 @@ QVector<SchoolCalendarEvent> SchoolCalendarRepository::suggestions(const QString
         "SELECT s.id, s.event_date, s.subject, s.title, s.description, s.reminder_days "
         "FROM school_calendar_suggestions s "
         "WHERE s.country = ? AND s.curricular_area = ? AND s.school_year = ? "
+        "AND s.event_date >= ? "
         "AND NOT EXISTS (SELECT 1 FROM school_calendar_events e "
         "WHERE e.user_email = ? AND e.school_year = s.school_year "
         "AND e.source_suggestion_id = s.id) "
@@ -234,6 +235,7 @@ QVector<SchoolCalendarEvent> SchoolCalendarRepository::suggestions(const QString
     query.addBindValue(profile.country);
     query.addBindValue(profile.curricularArea);
     query.addBindValue(schoolYear);
+    query.addBindValue(QDate::currentDate().toString(Qt::ISODate));
     query.addBindValue(email.trimmed().toCaseFolded());
     if (!query.exec()) {
         if (error)
