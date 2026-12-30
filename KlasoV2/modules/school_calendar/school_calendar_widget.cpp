@@ -233,8 +233,6 @@ void SchoolCalendarWidget::refresh()
     const QDate shownMonth(m_calendar->yearShown(), m_calendar->monthShown(), 1);
     m_eventTable->setRowCount(0);
     for (const SchoolCalendarEvent &event : std::as_const(m_events)) {
-        if (event.date.year() != shownMonth.year() || event.date.month() != shownMonth.month())
-            continue;
         const int row = m_eventTable->rowCount();
         m_eventTable->insertRow(row);
         const QList<QString> values{event.date.toString(QStringLiteral("dd/MM/yyyy")), event.subject,
@@ -249,7 +247,7 @@ void SchoolCalendarWidget::refresh()
     }
     if (m_eventTable->rowCount() == 0) {
         m_eventTable->setRowCount(1);
-        auto *empty = new QTableWidgetItem(tr("No hay actividades registradas para este mes."));
+        auto *empty = new QTableWidgetItem(tr("No hay actividades registradas en tu agenda."));
         empty->setForeground(QColor(QStringLiteral("#64748B")));
         m_eventTable->setItem(0, 0, empty);
         m_eventTable->setSpan(0, 0, 1, m_eventTable->columnCount());
