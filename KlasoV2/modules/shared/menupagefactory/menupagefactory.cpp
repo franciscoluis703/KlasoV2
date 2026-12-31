@@ -1,24 +1,104 @@
 #include "menupagefactory.h"
 #include "course_catalog_repository.h"
 
+#include <QAbstractItemView>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QColor>
+#include <QDebug>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QFontMetrics>
 #include <QFormLayout>
 #include <QFrame>
 #include <QHeaderView>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListView>
 #include <QMessageBox>
+#include <QPainter>
+#include <QPainterPath>
+#include <QPen>
 #include <QPushButton>
+#include <QStyle>
+#include <QStyleFactory>
+#include <QStyleOptionViewItem>
+#include <QStyledItemDelegate>
 #include <QTableWidget>
 #include <QTableWidgetItem>
 #include <QVBoxLayout>
 
 namespace MenuPageFactory {
 namespace {
+
+class VisibleComboPopupDelegate final : public QStyledItemDelegate
+{
+public:
+    VisibleComboPopupDelegate(QComboBox *combo, QObject *parent)
+        : QStyledItemDelegate(parent)
+        , m_combo(combo)
+    {
+    }
+
+    void paint(QPainter *painter, const QStyleOptionViewItem &option,
+               const QModelIndex &index) const override
+    {
+        const bool current = m_combo && index.row() == m_combo->currentIndex();
+        const bool highlighted = option.state.testFlag(QStyle::State_MouseOver)
+                                 || (option.state.testFlag(QStyle::State_Selected) && !current);
+        const QColor background = highlighted ? QColor(QStringLiteral("#3C7E44"))
+                                              : QColor(Qt::white);
+        const QColor foreground = highlighted ? QColor(Qt::white)
+                                              : QColor(QStringLiteral("#1E293B"));
+
+        painter->save();
+        painter->fillRect(option.rect, background);
+        painter->setPen(foreground);
+
+        if (current) {
+            QPainterPath check;
+            check.moveTo(option.rect.left() + 7, option.rect.center().y());
+            check.lineTo(option.rect.left() + 10, option.rect.center().y() + 3);
+            check.lineTo(option.rect.left() + 16, option.rect.center().y() - 4);
+            painter->setRenderHint(QPainter::Antialiasing);
+            painter->strokePath(check, QPen(foreground, 1.6, Qt::SolidLine,
+                                            Qt::RoundCap, Qt::RoundJoin));
+        }
+
+        const QRect textRect = option.rect.adjusted(26, 0, -8, 0);
+        const QString text = QFontMetrics(option.font).elidedText(
+            index.data(Qt::DisplayRole).toString(), Qt::ElideRight, textRect.width());
+        painter->drawText(textRect, Qt::AlignLeft | Qt::AlignVCenter, text);
+        painter->restore();
+    }
+
+    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override
+    {
+        return QStyledItemDelegate::sizeHint(option, index);
+    }
+
+private:
+    QComboBox *m_combo;
+};
+
+void configureVisibleComboPopup(QComboBox *combo)
+{
+    auto *popup = new QListView(combo);
+    combo->setView(popup);
+
+    auto *popupStyle = QStyleFactory::create(QStringLiteral("Fusion"));
+    if (popupStyle) {
+        popupStyle->setParent(popup);
+        popup->setStyle(popupStyle);
+    } else {
+        qWarning() << "Could not create Fusion style for a combo box popup.";
+    }
+
+    popup->setMouseTracking(true);
+    popup->viewport()->setMouseTracking(true);
+    popup->setItemDelegate(new VisibleComboPopupDelegate(combo, popup));
+}
 
 struct PageSpec {
     QString title;
@@ -268,7 +348,7 @@ QWidget *createSettingsPage(UserRole role, QWidget *parent)
     auto *save = new QPushButton(QObject::tr("Save preferences"), page);
     save->setStyleSheet(QStringLiteral(
         "QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 16px; }"
-        "QPushButton:hover { background: #1D4ED8; }"));
+        "QPushButton:hover { background: #3C7E44; color: white; }"));
     QObject::connect(save, &QPushButton::clicked, page, [page] {
         QMessageBox::information(page, QObject::tr("Settings"),
                                  QObject::tr("Preferences saved for this session."));
@@ -358,7 +438,7 @@ QWidget *createModulePage(const QString &pageId, const PageSpec &spec, QWidget *
         action = new QPushButton(spec.action, page);
         action->setStyleSheet(QStringLiteral(
             "QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; }"
-            "QPushButton:hover { background: #1D4ED8; }"));
+            "QPushButton:hover { background: #3C7E44; color: white; }"));
         headingRow->addWidget(action, 0, Qt::AlignTop);
     }
     root->addLayout(headingRow);
@@ -382,6 +462,7 @@ QWidget *createModulePage(const QString &pageId, const PageSpec &spec, QWidget *
     statusFilter->setMinimumHeight(38);
     statusFilter->setStyleSheet(QStringLiteral(
         "QComboBox { border: 1px solid #CBD5E1; border-radius: 8px; padding: 0 10px; background: white; }"));
+    configureVisibleComboPopup(statusFilter);
     tools->addWidget(search, 1);
     tools->addWidget(statusFilter);
     root->addLayout(tools);
@@ -525,6 +606,9 @@ void setupPage(QWidget *page, const QString &pageId)
     auto *empty = page->findChild<QLabel *>(QStringLiteral("emptyState_%1").arg(pageId));
     auto *action = page->findChild<QPushButton *>(QStringLiteral("pageActionButton_%1").arg(pageId));
 
+    if (statusFilter)
+        configureVisibleComboPopup(statusFilter);
+
     if (table && empty)
         empty->setVisible(table->rowCount() == 0);
 
@@ -641,6 +725,10 @@ void setupPage(QWidget *page, const QString &pageId)
                 combo->setMinimumHeight(38);
                 combo->setStyleSheet(QStringLiteral(
                     "QComboBox { border: 1px solid #CBD5E1; border-radius: 8px; padding: 0 10px; background: white; }"));
+                auto *popup = combo->view();
+                popup->setMouseTracking(true);
+                popup->viewport()->setMouseTracking(true);
+                popup->setItemDelegate(new VisibleComboPopupDelegate(combo, popup));
             }
             form->addRow(QObject::tr("Level"), level);
             form->addRow(QObject::tr("Cycle"), cycle);

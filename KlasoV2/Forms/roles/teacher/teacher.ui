@@ -429,11 +429,11 @@
   QPushButton:hover,
   .QFrame &gt; QPushButton:hover,
   .QFrame .QFrame &gt; QPushButton:hover {
-      background-color: rgba(60, 126, 68, 128);
+      background-color: #3C7E44;
   }
   QPushButton:checked:hover,
   .QFrame .QFrame &gt; QPushButton:checked:hover {
-      background-color: rgba(60, 126, 68, 128);
+      background-color: #3C7E44;
   }
 </string>
       </property>
@@ -1151,7 +1151,7 @@
           border-radius: 8px;
           background: transparent;
       }
-      QPushButton:hover { background-color: rgba(60, 126, 68, 128); }
+      QPushButton:hover { background-color: #3C7E44; }
       QPushButton:pressed { background-color: #26362F; }</string>
              </property>
              <property name="text">
@@ -1311,7 +1311,7 @@
                 <string>Crear un nuevo año escolar</string>
                </property>
                <property name="styleSheet">
-                <string notr="true">QPushButton { color: #3C7E44; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; font-size: 10px; font-weight: 600; } QPushButton:hover { background: #DBEAFE; }</string>
+                <string notr="true">QPushButton { color: #3C7E44; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; font-size: 10px; font-weight: 600; } QPushButton:hover { background: #3C7E44; border-color: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Add School Year</string>
@@ -1842,7 +1842,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_institution_2">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Add school item</string>
@@ -2170,7 +2170,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_school_calendar">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Add event</string>
@@ -2498,7 +2498,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_courses_subjects">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Add course</string>
@@ -2826,7 +2826,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_enrollment">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>New enrollment</string>
@@ -3154,7 +3154,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_teacher_2">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Add teaching item</string>
@@ -3482,7 +3482,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_class_schedule">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Add class</string>
@@ -3810,7 +3810,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_planning">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>New plan</string>
@@ -4138,7 +4138,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_teacher_learning_materials">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Add material</string>
@@ -4466,7 +4466,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_teacher_attendance">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Take attendance</string>
@@ -4794,7 +4794,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_teacher_assignments">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>New assignment</string>
@@ -5122,7 +5122,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_teacher_evaluations">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Schedule evaluation</string>
@@ -5450,7 +5450,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_anecdotal_record">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>New observation</string>
@@ -5778,7 +5778,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_learning_support">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Create support plan</string>
@@ -6106,7 +6106,7 @@
              <item>
               <widget class="QPushButton" name="pageActionButton_teacher_final_grades">
                <property name="styleSheet">
-                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Submit grades</string>
@@ -6643,7 +6643,7 @@
              <item>
               <widget class="QPushButton" name="assignStudentButton_course_organization">
                <property name="styleSheet">
-                <string notr="true">QPushButton { background: #3C7E44; color: white; border: none; border-radius: 8px; padding: 9px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                <string notr="true">QPushButton { background: #3C7E44; color: white; border: none; border-radius: 8px; padding: 9px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                </property>
                <property name="text">
                 <string>Asignar estudiante</string>
@@ -6844,7 +6844,7 @@
            <item>
             <widget class="QPushButton" name="savePreferencesButton_settings_2">
              <property name="styleSheet">
-              <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 16px; } QPushButton:hover { background: #1D4ED8; }</string>
+              <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 16px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
              </property>
              <property name="text">
               <string>Save preferences</string>

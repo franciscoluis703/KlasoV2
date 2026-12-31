@@ -418,11 +418,11 @@
   QPushButton:hover,
   .QFrame > QPushButton:hover,
   .QFrame .QFrame > QPushButton:hover {
-      background-color: rgba(60, 126, 68, 128);
+      background-color: #3C7E44;
   }
   QPushButton:checked:hover,
   .QFrame .QFrame > QPushButton:checked:hover {
-      background-color: rgba(60, 126, 68, 128);
+      background-color: #3C7E44;
   }
 </string>
       </property>
@@ -941,7 +941,7 @@
           border-radius: 8px;
           background: transparent;
       }
-      QPushButton:hover { background-color: rgba(60, 126, 68, 128); }
+      QPushButton:hover { background-color: #3C7E44; }
       QPushButton:pressed { background-color: #26362F; }</string>
               </property>
               <property name="text">
@@ -1071,7 +1071,7 @@
                 <property name="maximumSize"><size><width>128</width><height>30</height></size></property>
                 <property name="text"><string>Crear año escolar</string></property>
                 <property name="toolTip"><string>Crear un nuevo año escolar</string></property>
-                <property name="styleSheet"><string notr="true">QPushButton { color: #2563EB; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; font-size: 10px; font-weight: 600; } QPushButton:hover { background: #DBEAFE; }</string></property>
+                <property name="styleSheet"><string notr="true">QPushButton { color: #2563EB; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 7px; font-size: 10px; font-weight: 600; } QPushButton:hover { background: #3C7E44; border-color: #3C7E44; color: white; }</string></property>
                </widget>
               </item>
              </layout>
@@ -1630,7 +1630,7 @@
                  <string>Open student record</string>
                 </property>
                 <property name="styleSheet">
-                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                 </property>
                </widget>
               </item>
@@ -1953,7 +1953,7 @@
                  <string>Edit profile</string>
                 </property>
                 <property name="styleSheet">
-                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                 </property>
                </widget>
               </item>
@@ -2276,7 +2276,7 @@
                  <string>View week</string>
                 </property>
                 <property name="styleSheet">
-                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                 </property>
                </widget>
               </item>
@@ -2604,7 +2604,7 @@
                  <string>Open material</string>
                 </property>
                 <property name="styleSheet">
-                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                 </property>
                </widget>
               </item>
@@ -2932,7 +2932,7 @@
                  <string>Add personal note</string>
                 </property>
                 <property name="styleSheet">
-                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                 </property>
                </widget>
               </item>
@@ -3260,7 +3260,7 @@
                  <string>Add study note</string>
                 </property>
                 <property name="styleSheet">
-                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                 </property>
                </widget>
               </item>
@@ -3588,7 +3588,7 @@
                  <string>Add grade note</string>
                 </property>
                 <property name="styleSheet">
-                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #1D4ED8; }</string>
+                 <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 14px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
                 </property>
                </widget>
               </item>
@@ -3966,7 +3966,7 @@
                <string>Save preferences</string>
               </property>
               <property name="styleSheet">
-               <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 16px; } QPushButton:hover { background: #1D4ED8; }</string>
+               <string>QPushButton { background: #2563EB; color: white; border: none; border-radius: 8px; padding: 10px 16px; } QPushButton:hover { background: #3C7E44; color: white; }</string>
               </property>
              </widget>
             </item>

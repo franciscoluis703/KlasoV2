@@ -237,7 +237,7 @@ void MainMenuWindow::showFloatingSubmenu(QPushButton *head, QPushButton *anchor)
         menu->setStyleSheet(QStringLiteral(
             "QMenu { background: #202938; color: #E2E8F0; border: 1px solid #334155; padding: 4px; }"
             "QMenu::item { padding: 9px 18px; border-radius: 5px; background: transparent; }"
-            "QMenu::item:selected { background: rgba(42, 57, 50, 128); color: #E2E8F0; }"
+            "QMenu::item:selected { background: #3C7E44; color: white; }"
             "QMenu::item:pressed { background: rgba(38, 54, 47, 128); }"));
 
         for (QPushButton *option : section.options) {
