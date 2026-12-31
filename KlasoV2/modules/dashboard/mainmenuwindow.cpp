@@ -157,22 +157,30 @@ void MainMenuWindow::setRole(UserRole role, const QString &userEmail, const QStr
     }
 
     auto *nameLabel = m_roleMenu->findChild<QLabel *>(QStringLiteral("label_4"));
-    auto *profileDetailsLabel = m_roleMenu->findChild<QLabel *>(QStringLiteral("label_7"));
-    if (!nameLabel || !profileDetailsLabel)
-        qWarning("MainMenuWindow: el encabezado del rol no contiene label_4 y label_7");
-    if (nameLabel)
-        nameLabel->setText(displayName.trimmed().isEmpty() ? tr("Usuario") : displayName.trimmed());
-    if (profileDetailsLabel) {
+    auto *idLabel = m_roleMenu->findChild<QLabel *>(QStringLiteral("profileIdLabel"));
+    auto *areaLabel = m_roleMenu->findChild<QLabel *>(QStringLiteral("profileAreaLabel"));
+    if (!nameLabel || !idLabel || !areaLabel)
+        qWarning("MainMenuWindow: el encabezado del rol no contiene todos los datos del perfil");
+    if (nameLabel) {
+        const QString shownName = displayName.trimmed().isEmpty()
+                                      ? tr("No disponible")
+                                      : displayName.trimmed();
+        nameLabel->setText(tr("Nombre: %1").arg(shownName));
+        nameLabel->setWordWrap(true);
+    }
+    if (idLabel) {
         const QString shownId = accountId.trimmed().isEmpty()
                                     ? tr("No disponible")
                                     : accountId.trimmed();
+        idLabel->setText(tr("ID: %1").arg(shownId));
+        idLabel->setWordWrap(true);
+    }
+    if (areaLabel) {
         const QString shownArea = curricularArea.trimmed().isEmpty()
                                       ? tr("No especificada")
                                       : curricularArea.trimmed();
-        const QString details = tr("ID: %1 · Asignatura: %2").arg(shownId, shownArea);
-        profileDetailsLabel->setText(details);
-        profileDetailsLabel->setToolTip(details);
-        profileDetailsLabel->setWordWrap(true);
+        areaLabel->setText(tr("Asignatura: %1").arg(shownArea));
+        areaLabel->setWordWrap(true);
     }
 
     // Oculta la barra lateral de iconos al iniciar el menú para el rol seleccionado.
@@ -259,6 +267,14 @@ void MainMenuWindow::setupContentPages(UserRole role)
         return;
     }
 
+    for (int index = m_contentStack->count() - 1; index >= 0; --index) {
+        QWidget *page = m_contentStack->widget(index);
+        if (page->property("pageId").toString() == QStringLiteral("institution_2")) {
+            m_contentStack->removeWidget(page);
+            delete page;
+        }
+    }
+
     // Las páginas declaradas en el .ui se registran primero para que Designer y la aplicación
     // usen exactamente los mismos widgets. La fábrica solo completa páginas ausentes.
     for (int index = 0; index < m_contentStack->count(); ++index) {
@@ -313,17 +329,20 @@ void MainMenuWindow::setupContentPages(UserRole role)
 
     for (qsizetype i = 0; i < menu.wideEntries.size(); ++i) {
         QPushButton *entry = menu.wideEntries.at(i);
+        const qsizetype sectionIndex = menu.sectionOfHead.value(entry, -1);
         const bool isSignOut = i == menu.wideEntries.size() - 1 && !menu.isHead(entry);
-        if (!isSignOut)
+        const bool isInstitutionSection = entry->objectName() == QStringLiteral("institution_2");
+        if (!isSignOut && !isInstitutionSection)
             addPage(entry);
 
-        const qsizetype sectionIndex = menu.sectionOfHead.value(entry, -1);
         if (sectionIndex < 0)
             continue;
         const Section &section = menu.sections.at(sectionIndex);
         for (QPushButton *option : section.options)
             addPage(option);
 
+        if (isInstitutionSection)
+            continue;
         const QString sectionPageId = entry->objectName();
         connect(entry, &QPushButton::toggled, this,
                 [this, sectionPageId](bool checked) {

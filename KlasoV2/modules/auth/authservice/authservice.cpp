@@ -312,8 +312,8 @@ AuthService::LoginResult AuthService::login(const QString &emailInput, const QSt
     bool found = false;
     {
         QSqlQuery q(db);
-        q.prepare(QStringLiteral("SELECT id, name, password_hash, salt, iterations, account_id, role, country,"
-                                 " curricular_area, curricular_area_other"
+        q.prepare(QStringLiteral("SELECT id, name, first_name, last_name, password_hash, salt, iterations,"
+                                 " account_id, role, country, curricular_area, curricular_area_other"
                                  " FROM users WHERE email = ?"));
         q.addBindValue(email);
         if (!q.exec())
@@ -321,17 +321,22 @@ AuthService::LoginResult AuthService::login(const QString &emailInput, const QSt
         if (q.next()) {
             found = true;
             user.id = q.value(0).toLongLong();
-            user.name = q.value(1).toString();
+            user.name = q.value(1).toString().trimmed();
+            if (user.name.isEmpty()) {
+                user.name = (q.value(2).toString().trimmed() + QLatin1Char(' ')
+                             + q.value(3).toString().trimmed())
+                                .trimmed();
+            }
             user.email = email;
-            storedHash = q.value(2).toByteArray();
-            salt = q.value(3).toByteArray();
-            iterations = q.value(4).toInt();
-            user.accountId = q.value(5).toString();
-            user.role = q.value(6).toString();
-            user.country = q.value(7).toString();
-            user.curricularArea = q.value(8).toString().trimmed();
+            storedHash = q.value(4).toByteArray();
+            salt = q.value(5).toByteArray();
+            iterations = q.value(6).toInt();
+            user.accountId = q.value(7).toString();
+            user.role = q.value(8).toString();
+            user.country = q.value(9).toString();
+            user.curricularArea = q.value(10).toString().trimmed();
             if (user.curricularArea.compare(otherCurricularArea(), Qt::CaseInsensitive) == 0) {
-                const QString otherArea = q.value(9).toString().trimmed();
+                const QString otherArea = q.value(11).toString().trimmed();
                 if (!otherArea.isEmpty())
                     user.curricularArea = otherArea;
             }

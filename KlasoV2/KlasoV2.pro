@@ -87,6 +87,7 @@ SOURCES += \
     modules/school_year/school_year_repository.cpp \
     modules/school_year/school_year_selector_controller.cpp \
     modules/settings/settings.cpp \
+    modules/shared/menupagefactory/course_catalog_repository.cpp \
     modules/shared/menupagefactory/menupagefactory.cpp \
     modules/shared/shared.cpp
 HEADERS += \
@@ -133,6 +134,7 @@ HEADERS += \
     Headers/settings/settings.h \
     Headers/shared/include/screenplacement.h \
     Headers/shared/include/userrole.h \
+    Headers/shared/menupagefactory/course_catalog_repository.h \
     Headers/shared/menupagefactory/menupagefactory.h \
     Headers/shared/shared.h
 

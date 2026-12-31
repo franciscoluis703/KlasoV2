@@ -1,4 +1,5 @@
 #include "menupagefactory.h"
+#include "course_catalog_repository.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -40,11 +41,6 @@ const QHash<QString, PageSpec> &pageSpecs()
 {
     static const QHash<QString, PageSpec> specs = [] {
         QHash<QString, PageSpec> s;
-        s.insert(QStringLiteral("institution_2"), makeSpec(
-            QStringLiteral("Institution"), QStringLiteral("Manage the shared school setup."),
-            QStringLiteral("Add school item"),
-            {QStringLiteral("Area"), QStringLiteral("Owner"), QStringLiteral("Status"), QStringLiteral("Updated")},
-            {QStringLiteral("Active areas"), QStringLiteral("Needs review"), QStringLiteral("Updated this month")}));
         s.insert(QStringLiteral("school_calendar"), makeSpec(
             QStringLiteral("School calendar"), QStringLiteral("Plan school events, holidays, and important dates."),
             QStringLiteral("Add event"),
@@ -491,6 +487,8 @@ QWidget *createPage(const QString &pageId, UserRole role, QWidget *parent)
         return createDashboard(role, parent);
     if (pageId == QStringLiteral("settings_2"))
         return createSettingsPage(role, parent);
+    if (pageId == QStringLiteral("institution_2"))
+        return nullptr;
 
     const auto it = pageSpecs().constFind(pageId);
     if (it != pageSpecs().constEnd())
@@ -563,6 +561,171 @@ void setupPage(QWidget *page, const QString &pageId)
         QObject::connect(statusFilter, &QComboBox::currentTextChanged, page,
                          [applyFilters](const QString &) { applyFilters(); });
         applyFilters();
+    }
+
+    if (action && table && pageId == QStringLiteral("courses_subjects")) {
+        auto columnIndex = [table](const QString &name) {
+            for (int column = 0; column < table->columnCount(); ++column) {
+                const auto *header = table->horizontalHeaderItem(column);
+                if (header && header->text().compare(name, Qt::CaseInsensitive) == 0)
+                    return column;
+            }
+            return -1;
+        };
+        const int courseColumn = columnIndex(QStringLiteral("Course"));
+        const int levelColumn = columnIndex(QStringLiteral("Level"));
+        const int teacherColumn = columnIndex(QStringLiteral("Teacher"));
+        const int statusColumn = columnIndex(QStringLiteral("Status"));
+        if (courseColumn < 0 || levelColumn < 0 || teacherColumn < 0 || statusColumn < 0) {
+            qWarning("MenuPageFactory: la tabla de cursos no contiene las columnas requeridas.");
+            action->setEnabled(false);
+            return;
+        }
+
+        auto *repository = new CourseCatalogRepository(page);
+        auto appendCourse = [table, empty, courseColumn, levelColumn, teacherColumn, statusColumn]
+                            (const CourseCatalogRepository::Course &course) {
+            const int row = table->rowCount();
+            table->insertRow(row);
+            table->setItem(row, courseColumn, new QTableWidgetItem(course.course));
+            table->setItem(row, levelColumn, new QTableWidgetItem(course.level));
+            table->setItem(row, teacherColumn, new QTableWidgetItem(
+                                                    course.teacher.isEmpty()
+                                                        ? QStringLiteral("—")
+                                                        : course.teacher));
+            table->setItem(row, statusColumn, new QTableWidgetItem(course.status));
+            if (empty)
+                empty->hide();
+        };
+
+        QString loadError;
+        const auto savedCourses = repository->courses(&loadError);
+        if (!loadError.isEmpty()) {
+            QMessageBox::warning(page, QObject::tr("Courses & subjects"), loadError);
+            action->setEnabled(false);
+            return;
+        }
+        table->setRowCount(0);
+        for (const auto &course : savedCourses)
+            appendCourse(course);
+        if (empty)
+            empty->setVisible(savedCourses.isEmpty());
+
+        QObject::connect(action, &QPushButton::clicked, page,
+                         [page, action, repository, appendCourse] {
+            QDialog dialog(page);
+            dialog.setWindowTitle(action->text());
+            dialog.setMinimumWidth(460);
+            auto *dialogLayout = new QVBoxLayout(&dialog);
+            auto *form = new QFormLayout;
+            form->setSpacing(12);
+
+            auto *level = new QComboBox(&dialog);
+            level->setObjectName(QStringLiteral("courseLevelCombo"));
+            level->addItem(QObject::tr("Selecciona un nivel"), QString());
+            level->addItem(QObject::tr("Nivel Inicial"), QStringLiteral("initial"));
+            level->addItem(QObject::tr("Nivel Primario"), QStringLiteral("primary"));
+            level->addItem(QObject::tr("Nivel Secundario"), QStringLiteral("secondary"));
+            auto *cycle = new QComboBox(&dialog);
+            cycle->setObjectName(QStringLiteral("courseCycleCombo"));
+            cycle->addItem(QObject::tr("Selecciona primero un nivel"));
+            cycle->setEnabled(false);
+            auto *grade = new QComboBox(&dialog);
+            grade->setObjectName(QStringLiteral("courseGradeCombo"));
+            grade->addItem(QObject::tr("Selecciona primero un nivel"));
+            grade->setEnabled(false);
+            auto *teacher = new QLineEdit(&dialog);
+            teacher->setObjectName(QStringLiteral("courseTeacherEdit"));
+            teacher->setPlaceholderText(QObject::tr("Enter teacher"));
+            for (QComboBox *combo : {level, cycle, grade}) {
+                combo->setMinimumHeight(38);
+                combo->setStyleSheet(QStringLiteral(
+                    "QComboBox { border: 1px solid #CBD5E1; border-radius: 8px; padding: 0 10px; background: white; }"));
+            }
+            form->addRow(QObject::tr("Level"), level);
+            form->addRow(QObject::tr("Cycle"), cycle);
+            form->addRow(QObject::tr("Grade"), grade);
+            form->addRow(QObject::tr("Teacher"), teacher);
+            dialogLayout->addLayout(form);
+
+            auto *buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, &dialog);
+            auto *saveButton = buttons->button(QDialogButtonBox::Save);
+            saveButton->setEnabled(false);
+            QObject::connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+            QObject::connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+            dialogLayout->addWidget(buttons);
+
+            auto updateSaveEnabled = [level, cycle, grade, saveButton] {
+                const QString selectedLevel = level->currentData().toString();
+                saveButton->setEnabled(selectedLevel == QLatin1String("initial")
+                                       || ((selectedLevel == QLatin1String("primary")
+                                            || selectedLevel == QLatin1String("secondary"))
+                                           && cycle->currentIndex() > 0
+                                           && grade->currentIndex() > 0));
+            };
+            QObject::connect(level, qOverload<int>(&QComboBox::currentIndexChanged), &dialog,
+                             [level, cycle, grade, updateSaveEnabled] {
+                cycle->clear();
+                grade->clear();
+                const QString selectedLevel = level->currentData().toString();
+                if (selectedLevel == QLatin1String("initial")) {
+                    cycle->addItem(QObject::tr("No aplica"));
+                    grade->addItem(QObject::tr("No aplica"));
+                    cycle->setEnabled(false);
+                    grade->setEnabled(false);
+                } else if (selectedLevel == QLatin1String("primary")
+                           || selectedLevel == QLatin1String("secondary")) {
+                    cycle->addItem(QObject::tr("Selecciona un ciclo"), QString());
+                    cycle->addItem(QObject::tr("Primer ciclo"), QStringLiteral("first"));
+                    cycle->addItem(QObject::tr("Segundo ciclo"), QStringLiteral("second"));
+                    grade->addItem(QObject::tr("Selecciona un grado"), QString());
+                    cycle->setEnabled(true);
+                    grade->setEnabled(false);
+                } else {
+                    cycle->addItem(QObject::tr("Selecciona primero un nivel"));
+                    grade->addItem(QObject::tr("Selecciona primero un nivel"));
+                    cycle->setEnabled(false);
+                    grade->setEnabled(false);
+                }
+                updateSaveEnabled();
+            });
+            QObject::connect(cycle, qOverload<int>(&QComboBox::currentIndexChanged), &dialog,
+                             [cycle, grade, updateSaveEnabled] {
+                grade->clear();
+                const QString selectedCycle = cycle->currentData().toString();
+                if (selectedCycle.isEmpty()) {
+                    grade->addItem(QObject::tr("Selecciona un grado"), QString());
+                    grade->setEnabled(false);
+                } else {
+                    grade->addItem(QObject::tr("Selecciona un grado"), QString());
+                    const QStringList grades = selectedCycle == QLatin1String("first")
+                        ? QStringList{QStringLiteral("1.º"), QStringLiteral("2.º"), QStringLiteral("3.º")}
+                        : QStringList{QStringLiteral("4.º"), QStringLiteral("5.º"), QStringLiteral("6.º")};
+                    for (const QString &gradeText : grades)
+                        grade->addItem(gradeText, gradeText);
+                    grade->setEnabled(true);
+                }
+                updateSaveEnabled();
+            });
+            QObject::connect(grade, qOverload<int>(&QComboBox::currentIndexChanged), &dialog,
+                             updateSaveEnabled);
+            level->setCurrentIndex(0);
+
+            if (dialog.exec() != QDialog::Accepted)
+                return;
+
+            CourseCatalogRepository::Course added;
+            QString error;
+            if (!repository->addCourse(level->currentData().toString(),
+                                       cycle->currentData().toString(),
+                                       grade->currentData().toString(),
+                                       teacher->text(), &error, &added)) {
+                QMessageBox::warning(page, action->text(), error);
+                return;
+            }
+            appendCourse(added);
+        });
+        return;
     }
 
     if (action && table) {

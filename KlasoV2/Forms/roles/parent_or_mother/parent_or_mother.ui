@@ -418,11 +418,11 @@
   QPushButton:hover,
   .QFrame > QPushButton:hover,
   .QFrame .QFrame > QPushButton:hover {
-      background-color: rgba(42, 57, 50, 128);
+      background-color: rgba(60, 126, 68, 128);
   }
   QPushButton:checked:hover,
   .QFrame .QFrame > QPushButton:checked:hover {
-      background-color: rgba(38, 54, 47, 128);
+      background-color: rgba(60, 126, 68, 128);
   }
 </string>
       </property>
@@ -963,7 +963,7 @@
           border-radius: 8px;
           background: transparent;
       }
-      QPushButton:hover { background-color: rgba(42, 57, 50, 128); }
+      QPushButton:hover { background-color: rgba(60, 126, 68, 128); }
       QPushButton:pressed { background-color: #26362F; }</string>
               </property>
               <property name="text">
@@ -995,12 +995,12 @@
                  </font>
                 </property>
                 <property name="text">
-                 <string>Hello, Francisco</string>
+                 <string>Nombre</string>
                 </property>
                </widget>
               </item>
               <item>
-               <widget class="QLabel" name="label_7">
+               <widget class="QLabel" name="profileIdLabel">
                 <property name="font">
                  <font>
                   <pointsize>10</pointsize>
@@ -1010,7 +1010,22 @@
                  <string notr="true">color: #64748B;</string>
                 </property>
                 <property name="text">
-                 <string>Your teaching, organized in one place.</string>
+                 <string>ID: No disponible</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="profileAreaLabel">
+                <property name="font">
+                 <font>
+                  <pointsize>10</pointsize>
+                 </font>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">color: #64748B;</string>
+                </property>
+                <property name="text">
+                 <string>Asignatura: No especificada</string>
                 </property>
                </widget>
               </item>
